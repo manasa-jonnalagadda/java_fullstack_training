@@ -1,0 +1,63 @@
+-->Date: 11/12/2026
+
+#Topics Covered: --> Java 9 to 21 features.
+                    (Var,String Methods,Stream api,Switch expressions,
+                    Text blocks,Records,pattern matching,sealed classes,virtual threads,
+                    sequenced collections).
+
+# 1. Var - Local Variable Type Inference
+- The var keyword allows the compiler to infer a local variable's type from its initializer.
+- Example: var name = "Sai"; infers String, and var age = 21; infers int.
+- var is not available for method parameters, method return types, or fields.
+
+# 2. String Methods
+- isBlank() checks whether a string is empty or contains only whitespace.
+- strip() removes whitespace from the beginning and end of a string.
+- repeat(int count) repeats a string the specified number of times.
+
+# 3. Stream API
+- Streams process collections using functional operations such as filter(), map(), and collect().
+- filter(n -> n > 15) keeps values that satisfy the condition.
+- map(n -> n * 2) transforms every value in the stream.
+- toList() returns the processed elements as a list.
+
+# 4. Switch Expressions
+- Switch expressions can return a value using the arrow syntax.
+- The case labels map an input value to a result, while default provides the fallback result.
+
+# 5. Text Blocks
+- Text blocks use triple quotation marks to represent multi-line strings.
+- They make JSON, HTML, SQL, and formatted text easier to read without many escape sequences.
+
+# 6. Records
+- Records provide a compact way to create immutable data carrier classes.
+- A record automatically generates the constructor, accessor methods, equals(), hashCode(), and toString().
+- Example: record Student(String name, int age) {}.
+
+# 7. Pattern Matching
+- Pattern matching for instanceof removes the need for an explicit cast after a type check.
+- Example: if (obj instanceof String text) checks the type and stores it in text.
+- Pattern matching can also simplify switch statements that handle different types.
+
+# 8. Sealed Classes
+- A sealed interface or class restricts which classes or interfaces can extend or implement it.
+- permits explicitly lists the allowed direct subclasses.
+- Example: sealed interface Shape permits Circle, Rectangle {}.
+
+# 9. Virtual Threads
+- Virtual threads are lightweight threads managed by the Java runtime.
+- Thread.startVirtualThread(Runnable) creates and starts a virtual thread.
+- join() waits until the virtual thread has finished execution.
+- Virtual threads are useful for applications that manage many concurrent I/O tasks.
+
+# 10. Sequenced Collections
+- SequencedCollection provides methods for accessing and modifying the first and last elements.
+- addFirst() adds an element to the beginning, while addLast() adds it to the end.
+- getFirst() and getLast() retrieve boundary elements.
+- reversed() returns a view of the collection in reverse encounter order.
+
+# Given Task
+- Implement the examples for all topics covered.
+- Understand how each feature improves readability, safety, or performance.
+- Compile and run the program using Java 21 or a later compatible JDK.
+- Use javac day8.java to compile the file and java Day8 to run it.

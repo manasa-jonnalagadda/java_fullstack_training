@@ -1,0 +1,94 @@
+# Day 12: SQL CRUD Operations
+
+Date: Practice
+
+# Topics Covered
+- CREATE
+- INSERT
+- SELECT
+- UPDATE
+- DELETE
+- WHERE, IN, BETWEEN, and LIKE
+
+# CREATE
+CREATE TABLE creates a table and defines its columns and data types.
+
+Example:
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT,
+    course VARCHAR(50),
+    email VARCHAR(150) UNIQUE
+);
+
+# INSERT
+INSERT adds new rows to a table.
+
+Example:
+INSERT INTO students (student_id, name, age, course, email)
+VALUES (1, 'Sai', 21, 'CSE', 'sai@example.com');
+
+Multiple rows can be inserted with additional comma-separated value groups.
+
+# SELECT
+SELECT retrieves data from one or more tables.
+
+- SELECT * FROM students; retrieves every column.
+- SELECT name, course FROM students; retrieves selected columns.
+- SELECT DISTINCT course FROM students; removes duplicate course values.
+- ORDER BY sorts rows, and LIMIT restricts the number of returned rows.
+
+# WHERE
+WHERE filters rows using a condition.
+
+Examples:
+- SELECT * FROM students WHERE age >= 20;
+- SELECT * FROM students WHERE course = 'CSE';
+- SELECT * FROM students WHERE age >= 18 AND age <= 25;
+
+# IN
+IN checks whether a value matches any value in a list.
+
+Example:
+SELECT * FROM students
+WHERE course IN ('CSE', 'ECE', 'IT');
+
+# BETWEEN
+BETWEEN selects values inside an inclusive range.
+
+Example:
+SELECT * FROM students
+WHERE age BETWEEN 20 AND 25;
+
+# LIKE
+LIKE searches text using pattern characters.
+
+- % represents zero or more characters.
+- _ represents one character.
+- Example: WHERE name LIKE 'S%' returns names beginning with S.
+- Example: WHERE email LIKE '%@gmail.com' returns Gmail addresses.
+
+# UPDATE
+UPDATE modifies existing rows. Always include a WHERE condition unless every row should change.
+
+Example:
+UPDATE students
+SET course = 'IT'
+WHERE student_id = 1;
+
+# DELETE
+DELETE removes existing rows. A WHERE clause limits the rows removed.
+
+Example:
+DELETE FROM students
+WHERE student_id = 1;
+
+# Practice Task
+- Create a students table and insert at least five records.
+- Select only the name and course columns.
+- Filter rows using WHERE, IN, BETWEEN, and LIKE.
+- Sort results by name or age.
+- Update at least one student's course.
+- Delete one record using its primary key.
+- Review the result after every operation.

@@ -1,0 +1,54 @@
+# Day 11: Relational Database Concepts and Normalization
+
+Date: Revision
+
+# Topics Covered
+- Tables and rows
+- Primary and foreign keys
+- Table relationships
+- Data normalization
+- When to use a relational database
+
+# Relational Database Concepts
+- A relational database organizes data into tables containing rows and columns.
+- A table represents an entity, a row represents one record, and a column represents an attribute.
+- A primary key uniquely identifies each row in a table.
+- A foreign key refers to the primary key of another table and connects related data.
+
+# Relationships
+- One-to-one: One row in a table is associated with one row in another table.
+- One-to-many: One row in a table is associated with multiple rows in another table. This is the most common relationship.
+- Many-to-many: Rows in both tables can be associated with multiple rows in the other table. It is usually implemented using a junction or mapping table.
+
+# Normalization
+Normalization reduces data redundancy and prevents inconsistent updates.
+
+- 1NF (First Normal Form):
+  - Store data in tables with rows and columns.
+  - Use atomic values; one cell should contain one value.
+  - Avoid repeating groups of columns.
+
+- 2NF (Second Normal Form):
+  - A table must satisfy 1NF.
+  - Every non-key column must depend on the complete primary key.
+  - This mainly applies to tables with a composite primary key.
+
+- 3NF (Third Normal Form):
+  - A table must satisfy 2NF.
+  - Non-key columns must not depend on other non-key columns.
+  - Remove transitive dependencies by creating additional related tables.
+
+Example: Instead of storing department_name repeatedly with every employee, store department data in a department table and reference it using department_id.
+
+# When to Use an RDBMS
+- Use a relational database when data is structured and relationships must be maintained.
+- Use it when ACID transactions, consistency, constraints, and SQL reporting are important.
+- Common uses include banking, billing, inventory, education, and customer-management systems.
+- A relational database may be less suitable for highly variable, document-like data or workloads with extremely large horizontal scale requirements.
+
+# Revision Task
+- Identify entities and attributes for a student-management system.
+- Define primary and foreign keys.
+- Create one-to-one, one-to-many, and many-to-many relationship examples.
+- Convert an unnormalized sample table into 1NF, 2NF, and 3NF.
+- Review the trade-off between normalization and controlled denormalization for reporting.

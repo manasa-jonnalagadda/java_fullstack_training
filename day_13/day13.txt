@@ -1,0 +1,123 @@
+# Day 13: Joins, Aggregations, Views, Indexes, Constraints, and Transactions
+
+Date: Practice
+
+# Topics Covered
+- INNER JOIN
+- LEFT, RIGHT, and FULL joins
+- GROUP BY and HAVING
+- COUNT, SUM, and AVG
+- Views
+- Index types
+- Constraints and cascading
+- Transactions and ACID properties
+
+# Joins
+Joins combine rows from related tables using common columns.
+
+Example tables:
+- students(student_id, name, department_id)
+- departments(department_id, department_name)
+
+INNER JOIN:
+- Returns rows that have matching values in both tables.
+- Example: SELECT s.name, d.department_name FROM students s INNER JOIN departments d ON s.department_id = d.department_id;
+
+LEFT JOIN:
+- Returns every row from the left table and matching rows from the right table.
+- Rows with no match contain NULL values in right-table columns.
+
+RIGHT JOIN:
+- Returns every row from the right table and matching rows from the left table.
+
+FULL JOIN:
+- Returns rows with matches or no matches from both tables.
+- NULL values indicate a missing match on one side.
+
+# Aggregations
+- COUNT() counts rows or non-NULL values.
+- SUM() calculates the total of a numeric column.
+- AVG() calculates the average of a numeric column.
+- MIN() and MAX() find the smallest and largest values.
+
+Example:
+SELECT department_id, COUNT(*) AS student_count
+FROM students
+GROUP BY department_id;
+
+# GROUP BY and HAVING
+- GROUP BY combines rows that have the same value.
+- HAVING filters aggregated groups after grouping.
+- WHERE filters individual rows before grouping.
+
+Example:
+SELECT department_id, AVG(age) AS average_age
+FROM students
+GROUP BY department_id
+HAVING AVG(age) >= 20;
+
+# Views
+- A view is a saved SQL query that behaves like a virtual table.
+- Views simplify repeated queries and can restrict access to selected columns.
+- Example: CREATE VIEW cse_students AS SELECT student_id, name FROM students WHERE course = 'CSE';
+- Query a view like a table: SELECT * FROM cse_students;
+
+# Indexes
+- An index improves lookup speed by creating a searchable structure for column values.
+- Primary-key indexes are commonly created automatically.
+- Composite indexes include more than one column.
+- Indexes improve SELECT performance but require extra storage and slow INSERT, UPDATE, and DELETE operations.
+- An index is helpful for frequently searched or joined columns, but unnecessary indexes should be avoided.
+
+# Constraints
+- PRIMARY KEY uniquely identifies each row.
+- FOREIGN KEY maintains a relationship with a referenced table.
+- UNIQUE prevents duplicate values in a column.
+- CHECK requires column values to satisfy a condition.
+- NOT NULL prevents NULL values.
+
+Example:
+CREATE TABLE enrollments (
+    enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+        ON DELETE CASCADE
+);
+
+# Cascading
+- ON DELETE CASCADE deletes dependent rows when a referenced parent row is deleted.
+- ON UPDATE CASCADE updates dependent foreign-key values when a referenced key changes.
+- Cascading actions should be used only when dependent data should be removed or changed automatically.
+
+# Transactions
+- COMMIT saves all changes made during a transaction permanently.
+- ROLLBACK cancels transaction changes and restores the previous committed state.
+- A transaction is a logical sequence of database operations that succeeds or fails as a unit.
+
+Example:
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 1000 WHERE account_id = 1;
+UPDATE accounts SET balance = balance + 1000 WHERE account_id = 2;
+COMMIT;
+
+# ACID Properties
+- Atomicity: Every operation in a transaction succeeds or all changes are rolled back.
+- Consistency: A transaction moves the database from one valid state to another.
+- Isolation: Concurrent transactions do not interfere incorrectly.
+- Durability: Committed changes remain after a crash or system failure.
+
+# Isolation Levels
+- Read Uncommitted: Lowest isolation; allows uncommitted data to be read.
+- Read Committed: Prevents reading uncommitted changes.
+- Repeatable Read: Keeps consistent reads for repeated queries in a transaction.
+- Serializable: Highest isolation; treats transactions as if executed sequentially.
+
+# Practice Task
+- Join students with departments using INNER, LEFT, RIGHT, and FULL joins.
+- Calculate student counts and average ages using GROUP BY.
+- Use HAVING to filter grouped results.
+- Create a view for a selected student category.
+- Add primary, foreign, unique, check, and NOT NULL constraints.
+- Practice ON DELETE CASCADE using an enrollment or course table.
+- Execute a transfer update in a transaction and test COMMIT and ROLLBACK.
